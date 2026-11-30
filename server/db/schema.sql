@@ -1,4 +1,6 @@
 -- drop old tables so i can rerun this clean
+DROP VIEW IF EXISTS book_ratings;
+DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS books;
 DROP TABLE IF EXISTS authors;
 DROP TABLE IF EXISTS genres;

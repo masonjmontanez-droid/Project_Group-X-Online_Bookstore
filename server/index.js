@@ -3,6 +3,8 @@ const cors = require('cors'); // cors = lets react (:5173) talk to server (:5000
 require('dotenv').config(); // loads .env file, keeps db password out of code
 const pool = require('./db/pool'); // NEW - db (database) connection from pool.js
 
+const validateReview = require('./middleware/validateReview');
+
 const app = express(); // the server <---
 app.use(cors()); // turn on cors for routes, so react can talk to server
 app.use(express.json()); // lets server read json
@@ -23,6 +25,10 @@ app.get('/api/db-test', async (req, res) => {
     console.error(err);
     res.status(500).json({ error: 'db connection failed' });
   }
+});
+// test route for review validation, doesnt save anything
+app.post('/api/test-review/:id', validateReview, (req, res) => {
+  res.json({ ok: true, review: req.body });
 });
 
 // use :PORT from .env or default to :5000
